@@ -1,0 +1,52 @@
+/* Compatibility aliases for the existing F-402 form composition. */
+@theme inline {
+    --font-form: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-form-text: var(--text-primary);
+    --color-form-muted: var(--text-secondary);
+    --color-form-disabled: var(--text-disabled);
+    --color-form-surface: var(--surface);
+    --color-form-secondary: var(--surface-secondary);
+    --color-form-border: var(--border-strong);
+    --color-form-error: var(--error);
+    --color-form-error-bg: var(--error-bg);
+    --color-form-focus: var(--focus);
+    --radius-form-control: 6px;
+}
+
+/* Override starter utilities only inside FormField. */
+.form-field :is(input, textarea, [role='combobox']) {
+    @apply min-h-12 w-full min-w-0 rounded-form-control border border-form-border bg-form-surface px-3 text-sm leading-5 text-form-text shadow-none md:min-h-10;
+}
+
+.form-field [data-slot='password-input'] input {
+    @apply pr-12;
+}
+
+.form-field input[type='search'] {
+    @apply pl-[38px];
+}
+
+.form-field :is(input, textarea, [role='combobox']):focus-visible {
+    @apply border-form-focus outline-2 outline-form-focus;
+    box-shadow: var(--shadow-focus);
+}
+
+.form-field [aria-invalid='true'] {
+    @apply border-[1.5px] border-form-error;
+}
+
+.form-field :disabled {
+    @apply bg-form-secondary text-form-disabled opacity-100;
+}
+
+/* Compatibility aliases for the existing F-004 authentication surface. */
+@theme inline {
+    --color-auth-nav: var(--nav-bg);
+    --color-auth-muted: var(--nav-text-muted);
+    --color-auth-divider: var(--nav-active);
+    --color-auth-primary-hover: var(--primary-hover);
+}
+
+.login-shell .login-submit {
+    @apply inline-flex items-center justify-center rounded-form-control bg-form-focus text-white hover:bg-auth-primary-hover focus-visible:outline-2 focus-visible:outline-form-focus disabled:opacity-100;
+}
